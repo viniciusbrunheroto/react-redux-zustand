@@ -1,112 +1,155 @@
-🎥 Plataforma de Vídeos - Comparação Redux Toolkit vs Zustand
+# 🎥 Plataforma de Vídeos - Comparação Redux Toolkit vs Zustand
 
-Este projeto foi desenvolvido com o objetivo de comparar duas abordagens de gerenciamento de estado em aplicações React: Redux Toolkit + React Redux e Zustand.
+Este projeto foi desenvolvido com o objetivo de comparar duas abordagens de gerenciamento de estado em aplicações React: **Redux Toolkit + React Redux** e **Zustand**.
 
 A aplicação simula uma plataforma de cursos, exibindo módulos e vídeos organizados em uma interface simples e intuitiva. Inicialmente, o gerenciamento de estado foi implementado utilizando Redux Toolkit e posteriormente migrado para Zustand para avaliar diferenças de complexidade, experiência de desenvolvimento e organização do código.
 
-🚀 Tecnologias Utilizadas
-React
-Vite
-TypeScript
-Redux Toolkit
-React Redux
-Redux Thunk (Async Thunk)
-Zustand
-Radix UI
-React Player
-JSON Server
-Vitest
+---
 
-📋 Funcionalidades
-Exibição de vídeo através do React Player.
-Sidebar contendo módulos de conteúdo.
-Módulos expansíveis e recolhíveis utilizando componentes do Radix UI.
-Listagem de vídeos pertencentes a cada módulo.
-Seleção de vídeo para reprodução.
-Simulação de requisições HTTP utilizando JSON Server.
-Carregamento assíncrono dos dados.
-Testes unitários com Vitest.
+## 🚀 Tecnologias Utilizadas
 
+* React
+* Vite
+* TypeScript
+* Redux Toolkit
+* React Redux
+* Redux Thunk (Async Thunk)
+* Zustand
+* Radix UI
+* React Player
+* JSON Server
+* Vitest
 
-🏗️ Arquitetura do Projeto
+---
 
-A aplicação consome dados de uma API simulada através do JSON Server, responsável por fornecer os módulos e vídeos.
+## 📋 Funcionalidades
 
-O fluxo principal consiste em:
+* Exibição de vídeo através do React Player
+* Sidebar contendo módulos de conteúdo
+* Módulos expansíveis e recolhíveis com Radix UI
+* Listagem de vídeos por módulo
+* Seleção de vídeo para reprodução
+* Simulação de requisições HTTP com JSON Server
+* Carregamento assíncrono de dados
+* Testes unitários com Vitest
 
-Buscar módulos e aulas da API.
-Armazenar os dados no estado global.
-Renderizar a sidebar com os módulos disponíveis.
-Permitir a expansão dos módulos para visualizar seus vídeos.
-Atualizar o player ao selecionar um vídeo.
+---
 
+## 🏗️ Arquitetura do Projeto
 
-🔄 Implementação com Redux Toolkit
+A aplicação consome dados de uma API simulada utilizando o JSON Server, responsável por fornecer os módulos e vídeos.
+
+Fluxo principal da aplicação:
+
+1. Buscar módulos e aulas da API
+2. Armazenar os dados no estado global
+3. Renderizar a sidebar com os módulos disponíveis
+4. Expandir módulos para visualizar vídeos
+5. Atualizar o player ao selecionar um vídeo
+
+---
+
+## 🔄 Implementação com Redux Toolkit
 
 Na primeira etapa do projeto, foi utilizado:
 
-Redux Toolkit para configuração simplificada da store.
-React Redux para integração com os componentes React.
-Async Thunks para gerenciamento de chamadas assíncronas.
-Slice para organização das regras de estado.
-Vantagens observadas
-Estrutura padronizada.
-Excelente suporte para aplicações grandes.
-Ferramentas robustas de depuração.
-Fluxo previsível de atualização de estado.
-Pontos de atenção
-Maior quantidade de código boilerplate.
-Necessidade de configuração adicional para cenários simples.
+* Redux Toolkit para configuração simplificada da store
+* React Redux para integração com React
+* Async Thunks para chamadas assíncronas
+* Slices para organização do estado
 
+### ✅ Vantagens observadas
 
-⚡ Implementação com Zustand
+* Estrutura padronizada
+* Excelente para aplicações grandes
+* Ferramentas robustas de debug
+* Fluxo previsível de estado
 
-Na segunda etapa, o gerenciamento de estado foi refeito utilizando Zustand.
+### ⚠️ Pontos de atenção
 
-Vantagens observadas
-API simples e intuitiva.
-Menos código para implementação.
-Curva de aprendizado reduzida.
-Excelente para aplicações pequenas e médias.
-Pontos de atenção
-Menor padronização em comparação ao Redux.
-Menos recursos nativos para depuração complexa.
+* Maior quantidade de boilerplate
+* Configuração mais verbosa para casos simples
 
+---
 
-🧪 Testes
+## ⚡ Implementação com Zustand
 
-Os testes unitários foram desenvolvidos utilizando Vitest, cobrindo os principais comportamentos da aplicação e garantindo a integridade das funcionalidades.
+Na segunda etapa, o estado global foi reescrito utilizando Zustand.
 
-Para executar os testes:
+### ✅ Vantagens observadas
 
+* API simples e direta
+* Menos código e boilerplate
+* Curva de aprendizado menor
+* Ideal para projetos pequenos e médios
+
+### ⚠️ Pontos de atenção
+
+* Menor padronização
+* Menos ferramentas nativas de debug avançado
+
+---
+
+## 🧪 Testes
+
+Os testes foram desenvolvidos com **Vitest**, garantindo a confiabilidade das principais funcionalidades da aplicação.
+
+### Executar testes:
+
+```bash
 npm run test
+```
 
+---
 
-▶️ Executando o Projeto
-Instalar dependências
+## ▶️ Executando o Projeto
+
+### 📦 Instalar dependências
+
+```bash
 npm install
-Iniciar o JSON Server
+```
+
+### 🗄️ Iniciar o JSON Server
+
+```bash
 npm run server
-Executar a aplicação
+```
+
+### 💻 Rodar a aplicação
+
+```bash
 npm run dev
+```
 
 A aplicação estará disponível em:
 
+```
 http://localhost:5173
+```
 
-🎯 Objetivo do Projeto
+---
 
-O principal objetivo deste projeto é servir como estudo prático e comparativo entre Redux Toolkit e Zustand, demonstrando como cada biblioteca lida com gerenciamento de estado, requisições assíncronas e compartilhamento de dados entre componentes em uma aplicação React moderna.
+## 🎯 Objetivo do Projeto
 
-📚 Aprendizados
+Este projeto tem como objetivo servir como estudo prático comparando **Redux Toolkit** e **Zustand**, analisando como cada abordagem lida com:
+
+* Gerenciamento de estado global
+* Requisições assíncronas
+* Compartilhamento de dados entre componentes
+* Organização e escalabilidade em aplicações React
+
+---
+
+## 📚 Aprendizados
 
 Durante o desenvolvimento foi possível explorar:
 
-Gerenciamento de estado global com Redux Toolkit.
-Uso de Async Thunks para chamadas assíncronas.
-Migração de Redux para Zustand.
-Consumo de APIs simuladas.
-Organização de componentes React com TypeScript.
-Testes unitários utilizando Vitest.
-Uso de componentes acessíveis com Radix UI.
-Integração de players de vídeo com React Player.
+* Gerenciamento de estado com Redux Toolkit
+* Uso de Async Thunks
+* Migração de Redux para Zustand
+* Consumo de API simulada
+* Estruturação de projetos React com TypeScript
+* Testes unitários com Vitest
+* Componentes acessíveis com Radix UI
+* Integração de player de vídeo com React Player
