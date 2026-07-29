@@ -1,75 +1,112 @@
-# React + TypeScript + Vite
+🎥 Plataforma de Vídeos - Comparação Redux Toolkit vs Zustand
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Este projeto foi desenvolvido com o objetivo de comparar duas abordagens de gerenciamento de estado em aplicações React: Redux Toolkit + React Redux e Zustand.
 
-Currently, two official plugins are available:
+A aplicação simula uma plataforma de cursos, exibindo módulos e vídeos organizados em uma interface simples e intuitiva. Inicialmente, o gerenciamento de estado foi implementado utilizando Redux Toolkit e posteriormente migrado para Zustand para avaliar diferenças de complexidade, experiência de desenvolvimento e organização do código.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+🚀 Tecnologias Utilizadas
+React
+Vite
+TypeScript
+Redux Toolkit
+React Redux
+Redux Thunk (Async Thunk)
+Zustand
+Radix UI
+React Player
+JSON Server
+Vitest
 
-## React Compiler
+📋 Funcionalidades
+Exibição de vídeo através do React Player.
+Sidebar contendo módulos de conteúdo.
+Módulos expansíveis e recolhíveis utilizando componentes do Radix UI.
+Listagem de vídeos pertencentes a cada módulo.
+Seleção de vídeo para reprodução.
+Simulação de requisições HTTP utilizando JSON Server.
+Carregamento assíncrono dos dados.
+Testes unitários com Vitest.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-## Expanding the ESLint configuration
+🏗️ Arquitetura do Projeto
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+A aplicação consome dados de uma API simulada através do JSON Server, responsável por fornecer os módulos e vídeos.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+O fluxo principal consiste em:
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+Buscar módulos e aulas da API.
+Armazenar os dados no estado global.
+Renderizar a sidebar com os módulos disponíveis.
+Permitir a expansão dos módulos para visualizar seus vídeos.
+Atualizar o player ao selecionar um vídeo.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
 
-```
+🔄 Implementação com Redux Toolkit
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Na primeira etapa do projeto, foi utilizado:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Redux Toolkit para configuração simplificada da store.
+React Redux para integração com os componentes React.
+Async Thunks para gerenciamento de chamadas assíncronas.
+Slice para organização das regras de estado.
+Vantagens observadas
+Estrutura padronizada.
+Excelente suporte para aplicações grandes.
+Ferramentas robustas de depuração.
+Fluxo previsível de atualização de estado.
+Pontos de atenção
+Maior quantidade de código boilerplate.
+Necessidade de configuração adicional para cenários simples.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
 
-```
+⚡ Implementação com Zustand
+
+Na segunda etapa, o gerenciamento de estado foi refeito utilizando Zustand.
+
+Vantagens observadas
+API simples e intuitiva.
+Menos código para implementação.
+Curva de aprendizado reduzida.
+Excelente para aplicações pequenas e médias.
+Pontos de atenção
+Menor padronização em comparação ao Redux.
+Menos recursos nativos para depuração complexa.
+
+
+🧪 Testes
+
+Os testes unitários foram desenvolvidos utilizando Vitest, cobrindo os principais comportamentos da aplicação e garantindo a integridade das funcionalidades.
+
+Para executar os testes:
+
+npm run test
+
+
+▶️ Executando o Projeto
+Instalar dependências
+npm install
+Iniciar o JSON Server
+npm run server
+Executar a aplicação
+npm run dev
+
+A aplicação estará disponível em:
+
+http://localhost:5173
+
+🎯 Objetivo do Projeto
+
+O principal objetivo deste projeto é servir como estudo prático e comparativo entre Redux Toolkit e Zustand, demonstrando como cada biblioteca lida com gerenciamento de estado, requisições assíncronas e compartilhamento de dados entre componentes em uma aplicação React moderna.
+
+📚 Aprendizados
+
+Durante o desenvolvimento foi possível explorar:
+
+Gerenciamento de estado global com Redux Toolkit.
+Uso de Async Thunks para chamadas assíncronas.
+Migração de Redux para Zustand.
+Consumo de APIs simuladas.
+Organização de componentes React com TypeScript.
+Testes unitários utilizando Vitest.
+Uso de componentes acessíveis com Radix UI.
+Integração de players de vídeo com React Player.
